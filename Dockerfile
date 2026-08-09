@@ -1,5 +1,5 @@
 # اختيار بيئة جافا
-FROM openjdk:17
+FROM eclipse-temurin:17-jdk-jammy
 # نسخ ملف الجار الخاص بك إلى الحاوية
 COPY target/*.jar app.jar
 # أمر تشغيل التطبيق
