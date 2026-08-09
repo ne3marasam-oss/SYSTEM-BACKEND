@@ -1,5 +1,5 @@
 # اختيار بيئة جافا
-FROM openjdk:17-jdk-slim
+FROM openjdk:17
 # نسخ ملف الجار الخاص بك إلى الحاوية
 COPY target/*.jar app.jar
 # أمر تشغيل التطبيق
