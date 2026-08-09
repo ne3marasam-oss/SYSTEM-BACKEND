@@ -1,0 +1,50 @@
+package com.sch.sasing.entity;
+
+import jakarta.persistence.*;
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "system_logs")
+public class SystemLog {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String userName;
+
+    @Column(nullable = false)
+    private String actionType; // مثل: CREATE, CANCEL, UPDATE
+
+    @Column(nullable = false)
+    private String module;     // مثل: PAYROLL, GENERAL_LEDGER
+
+    @Column(nullable = false, columnDefinition = "TEXT")
+    private String description;
+
+    private String ipAddress;
+
+    private LocalDateTime createdAt = LocalDateTime.now();
+
+    // Getters and Setters
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+
+    public String getUserName() { return userName; }
+    public void setUserName(String userName) { this.userName = userName; }
+
+    public String getActionType() { return actionType; }
+    public void setActionType(String actionType) { this.actionType = actionType; }
+
+    public String getModule() { return module; }
+    public void setModule(String module) { this.module = module; }
+
+    public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
+
+    public String getIpAddress() { return ipAddress; }
+    public void setIpAddress(String ipAddress) { this.ipAddress = ipAddress; }
+
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
+}
