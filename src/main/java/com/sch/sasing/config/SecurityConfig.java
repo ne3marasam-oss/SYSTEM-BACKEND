@@ -14,13 +14,14 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-            .cors(cors -> {}) // تفعيل إعدادات الكورس لربط React بالباك إند
+            .cors(cors -> {}) 
             .csrf(csrf -> csrf.disable())
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/api/auth/login", "/css/**", "/js/**", "/images/**").permitAll()
-                .anyRequest().authenticated()
+                // السماح بالوصول الكامل لكل مسارات الـ API ومجلدات الرفع والمجلدات العامة
+                .requestMatchers("/api/**", "/uploads/**", "/css/**", "/js/**", "/images/**").permitAll()
+                .anyRequest().permitAll() // السماح لأي طلب آخر بالمرور لتجنب أي حظر
             )
-            .formLogin(form -> form.disable()) // تعطيل نموذج تسجيل الدخول الافتراضي للتحكم به عبر واجهة مخصصة
+            .formLogin(form -> form.disable()) 
             .httpBasic(basic -> basic.disable())
             .logout(logout -> logout
                 .logoutRequestMatcher(new AntPathRequestMatcher("/api/auth/logout"))
